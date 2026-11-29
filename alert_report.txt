@@ -1,0 +1,9 @@
+=== RELATÓRIO DE ANÁLISE DE LOGS (SENTINEL) ===
+Arquivo analisado: sample_auth.log
+Falhas de login: 5
+Logins bem-sucedidos: 1
+Eventos desconhecidos: 1
+Total de registros: 7
+
+--- DETECÇÃO DE FORÇA BRUTA POR IP ---
+[ALERTA] Possível brute force detectado | IP: 203.0.113.45 | Falhas: 4

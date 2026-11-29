@@ -1,37 +1,25 @@
 # Sentinel Log Analyzer
 
-A beginner Python project that analyzes login event records and counts failed logins, successful logins, and unknown events.
+Python script for parsing authentication log files, tracking login outcomes, detecting repeated failed login attempts by source IP, and generating a summary alert report.
 
 ## Features
 
-- Counts failed login attempts (`LOGIN_FAILED`)
-- Counts successful logins (`LOGIN_SUCCESS`)
-- Tracks unrecognized events
-- Calculates the total number of records
-- Displays an alert when failed logins reach three or more
+- Reads log entries from an external log file (`sample_auth.log`)
+- Extracts source IP addresses (`IP=...`) and event statuses (`STATUS=...`)
+- Counts `LOGIN_FAILED`, `LOGIN_SUCCESS`, and unrecognized events (`DESCONHECIDO`)
+- Tracks failed login attempts per IP address and flags potential brute-force activity when a threshold is reached (`>= 3` failed attempts by default)
+- Prints a formatted summary to the terminal and writes it to `alert_report.txt`
 
-## Technologies
+## Project Structure
 
-- Python 3
-- Dictionaries
-- Conditional statements (`if`, `elif`, `else`)
-- Loops (`for`)
-- Basic counting and data analysis
+- `log_analyzer.py` — log parser, per-IP failure counter, and report generator
+- `sample_auth.log` — sample authentication log dataset for testing
+- `alert_report.txt` — generated output report (created when running `log_analyzer.py`)
+- `.gitignore` — Git ignore rules
 
-## Example output
+## Usage
 
-```text
-Falhas: 3
-Sucessos: 2
-Desconhecidos: 0
-Total de registros: 5
-ALERTA: muitas falhas de login
-```
+Run the analyzer from the project directory:
 
-## Current limitations
-
-This initial version processes a list of log records defined directly in the source code. It does not yet read log files.
-
-## Learning goals
-
-This project is part of my journey learning Python and cybersecurity. Future improvements may include reading log files, handling additional event types, and generating more detailed reports.
+```bash
+python3 log_analyzer.py
